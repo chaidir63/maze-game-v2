@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sunlit Maze — Bright Daylight Escape</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #f7ead0; color: #3d2c12;
+    font-family: "Trebuchet MS", Verdana, sans-serif; }
+  #hud { display: flex; align-items: center; gap: 26px; padding: 10px 18px;
+    background: #fff6df; border-bottom: 3px solid #b45309; }
+  #hud .brand { font-size: 26px; font-weight: 900; color: #b45309; letter-spacing: 1px; }
+  #hud .stat { font-size: 19px; font-weight: 700; color: #5b3a14; white-space: nowrap; }
+  #hud .stat b { color: #0e9594; }
+  #hud-hearts { color: #dc2626; }
+  #main { display: flex; gap: 14px; padding: 12px 14px; }
+  #stage { position: relative; flex: 1; }
+  #game-canvas { display: block; width: 940px; height: 700px; background: #fbf3df;
+    border: 3px solid #a4713b; border-radius: 8px; }
+  #warn-strip { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
+    background: #d97706; color: #fff; font-weight: 700; font-size: 16px;
+    padding: 7px 16px; border-radius: 20px; visibility: hidden; white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+  #panel { width: 300px; background: #fff6df; border: 3px solid #a4713b;
+    border-radius: 8px; padding: 12px 14px; }
+  #panel h2 { margin: 2px 0 6px; font-size: 17px; color: #5b3a14; }
+  #minimap { display: block; width: 264px; height: 176px; background: #2c3550;
+    border: 2px solid #a4713b; border-radius: 4px; }
+  #hud-explored { font-size: 15px; font-weight: 700; color: #5b3a14; margin: 6px 0 10px; }
+  #panel h3 { margin: 10px 0 2px; font-size: 14px; color: #b45309; letter-spacing: 1px; }
+  #panel p { margin: 2px 0 8px; font-size: 14px; line-height: 1.45; color: #3d2c12; }
+  #overlay { position: fixed; inset: 0; display: none; align-items: center;
+    justify-content: center; background: rgba(61, 44, 18, 0.45); z-index: 10; }
+  #overlay-card { background: #fff6df; border: 4px solid #16a34a; border-radius: 12px;
+    padding: 28px 40px; text-align: center; max-width: 560px; }
+  #overlay-title { font-size: 30px; font-weight: 900; color: #15803d; margin: 0 0 12px; }
+  #overlay-body { font-size: 18px; line-height: 1.6; color: #3d2c12; }
+  #hint { padding: 0 18px 10px; font-size: 14px; color: #7a6a4d; }
+</style>
+</head>
+<body>
+  <div id="hud">
+    <span class="brand">SUNLIT MAZE</span>
+    <span class="stat" id="hud-level">LEVEL 1/5</span>
+    <span class="stat" id="hud-time">TIME <b>0:00</b></span>
+    <span class="stat" id="hud-moves">MOVES <b>0</b></span>
+    <span class="stat" id="hud-embers">EMBERS <b>0</b></span>
+    <span class="stat" id="hud-hearts">♥♥♥</span>
+    <span class="stat" id="hud-key">KEY —</span>
+    <span class="stat" id="hud-compass">COMPASS 3x</span>
+  </div>
+  <div id="main">
+    <div id="stage">
+      <canvas id="game-canvas" width="940" height="700"></canvas>
+      <div id="warn-strip"></div>
+    </div>
+    <div id="panel">
+      <h2>MINIMAP — explored</h2>
+      <canvas id="minimap" width="264" height="176"></canvas>
+      <div id="hud-explored">0% explored</div>
+      <h3>GOAL</h3>
+      <p>Find the golden key, then reach the glowing green EXIT portal. 5 levels · key-locked exit · traps · compass · timed run.</p>
+      <h3>LIGHT</h3>
+      <p>Daylight shows the whole maze. Your glow brightens the ground around you; torches widen it.</p>
+      <h3>DANGER</h3>
+      <p>Spike traps cost a heart +5s. Dead ends may hide them — an amber warning marks a dead end ahead. Violet wisps drift the halls from level 4.</p>
+      <h3>CONTROLS</h3>
+      <p>WASD / arrows to move · click a tile to walk there</p>
+      <p>C compass · R restart level</p>
+    </div>
+  </div>
+  <div id="hint">A bright daylight maze escape — every corridor visible, the exit always glowing. No fog, no black.</div>
+  <div id="overlay"><div id="overlay-card">
+    <h1 id="overlay-title"></h1>
+    <div id="overlay-body"></div>
+  </div></div>
+  <script src="src/config.js"></script>
+  <script src="src/random.js"></script>
+  <script src="src/maze.js"></script>
+  <script src="src/world.js"></script>
+  <script src="src/input.js"></script>
+  <script src="src/audio.js"></script>
+  <script src="src/render.js"></script>
+  <script src="src/shots.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+"use strict";
+/* Sunlit Maze — configuration.
+   Five levels, a bright daylight palette, and the tuning knobs for light,
+   hazards and collectibles. Nothing here is hidden: the whole maze is meant
+   to be seen, so light is generous and darkness is only a soft dimming of
+   ground the player has not walked yet. */
+const SUNLIT_CONFIG = {
+  title: "SUNLIT MAZE",
+  levels: [
+    { cols: 15, rows: 11, traps: 2, torches: 3, embers: 8, wisps: 0, key: true },
+    { cols: 19, rows: 13, traps: 4, torches: 3, embers: 10, wisps: 0, key: true },
+    { cols: 23, rows: 15, traps: 6, torches: 4, embers: 12, wisps: 0, key: true },
+    { cols: 27, rows: 19, traps: 8, torches: 4, embers: 14, wisps: 2, key: true },
+    { cols: 31, rows: 21, traps: 10, torches: 5, embers: 16, wisps: 3, key: true },
+  ],
+  hearts: 3,
+  compassUses: 3,
+  stepMs: 150,
+  lightBaseTiles: 7,
+  lightTorchBonusTiles: 1.5,
+  trapTimePenaltySec: 5,
+  wispMoveMs: 420,
+  compassMs: 3000,
+  palette: {
+    page: "#f7ead0",
+    header: "#fff6df",
+    headerInk: "#5b3a14",
+    accent: "#b45309",
+    floorLit: "#f6e7c3",
+    floorLitAlt: "#efdcb2",
+    floorDim: "#b3a284",
+    floorDimAlt: "#a8946f",
+    wall: "#a4713b",
+    wallTop: "#c08d4e",
+    wallEdge: "#7d5023",
+    player: "#0e9594",
+    playerRing: "#ffffff",
+    exit: "#16a34a",
+    exitGlow: "#4ade80",
+    key: "#eab308",
+    trap: "#dc2626",
+    trapMark: "#ffffff",
+    torch: "#f59e0b",
+    ember: "#ea580c",
+    wisp: "#8b5cf6",
+    deadEnd: "#d97706",
+    minimapFloor: "#d9b96a",
+    minimapUnexplored: "#3f4a63",
+    minimapWall: "#2c3550",
+    ink: "#3d2c12",
+    muted: "#7a6a4d",
+  },
+};
